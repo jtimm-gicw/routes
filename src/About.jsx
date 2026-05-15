@@ -22,13 +22,10 @@ function About() {
   return (
 
     <div>
-
       <h1>About Page</h1>
-
       <p>
         This page explains information about the app.
       </p>
-
     </div>
 
   );

@@ -1,11 +1,5 @@
+import {Routes, Route , Link } from 'react-router-dom';
 /**
- * =========================================================
- * FILE: App.jsx
- * =========================================================
- *
- * POINTER:
- * Students should arrive here AFTER main.jsx
- *
  * This component demonstrates:
  * - Link tags
  * - Routes container
@@ -16,25 +10,19 @@
  * WITHOUT refreshing the page.
  *
  *
- * NEXT GO TO:
- * -> Home.jsx
- * THEN:
- * -> About.jsx
+ * NEXT GO TO -> Home.jsx
+ * THEN -> About.jsx
  */
-
-import {Routes, Route , Link } from 'react-router-dom';
 
 /**
  * Components that will act like "pages"
  */
-
 import Home from './Home';
 import About from './About';
 
 function App() {
 
   return (
-
     <div>
 
       {/* NAVIGATION SECTION */}
@@ -66,14 +54,12 @@ function App() {
          React checks the current URL
          and renders the matching Route.
       */}
-
       <Routes>
         {/* ======================================
             ROUTE: Home Page-
             IF URL is "/"
-           THEN render <Home />
+            THEN render <Home />
         */}
-
         <Route
           path="/"
           element={<Home />}
@@ -82,7 +68,7 @@ function App() {
         {/* ======================================
             ROUTE: About Page-
             IF URL is "/about"
-           THEN render <About />
+            THEN render <About />
         */}
 
         <Route
@@ -91,7 +77,6 @@ function App() {
         />
 
       </Routes>
-
     </div>
 
   );
