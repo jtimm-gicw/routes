@@ -1,4 +1,6 @@
-import {Routes, Route , Link } from 'react-router-dom';
+import { Routes, Route, Link } from 'react-router-dom';
+import './App.css';
+
 /**
  * This component demonstrates:
  * - Link tags
@@ -23,60 +25,110 @@ import About from './About';
 function App() {
 
   return (
-    <div>
+    <div className="App">
 
-      {/* NAVIGATION SECTION */}
+      {/* ==================================================
+          HEADER SECTION
+      ================================================== */}
 
-      <nav>
-        {/* ======================================
-            Link component
-           ======================================
+      <header id="header">
 
-           IMPORTANT:
-           Use <Link> instead of <a>
+        <h1>React Router Demo</h1>
 
-           WHY?
-           <Link> prevents full page refreshes.
+        <p>
+          Learn how routing works using Routes,
+          Route, and Link components in React.
+        </p>
 
-           The "to" prop changes the URL.
+      </header>
+
+      {/* ==================================================
+          MAIN SECTION
+      ================================================== */}
+
+      <main id="main">
+
+        {/* NAVIGATION SECTION */}
+
+        <nav id="search-form">
+
+          {/* ======================================
+              Link component
+             ======================================
+
+             IMPORTANT:
+             Use <Link> instead of <a>
+
+             WHY?
+             <Link> prevents full page refreshes.
+
+             The "to" prop changes the URL.
+          */}
+
+          <label>Navigation</label>
+
+          <Link to="/">
+            <button>Home</button>
+          </Link>
+
+          <Link to="/about">
+            <button>About</button>
+          </Link>
+
+        </nav>
+
+        {/* ==========================================
+            ROUTES CONTAINER
+           ==========================================
+
+           Routes holds ALL Route components.
+
+           React checks the current URL
+           and renders the matching Route.
         */}
 
-        <Link to="/"> Home </Link>
-        {' | '}
-        <Link to="/about"> About </Link>
-      </nav>
-      {/* ==========================================
-          ROUTES CONTAINER
-         ==========================================
+        <section id="weather">
 
-         Routes holds ALL Route components.
+          <h3>Page Content</h3>
 
-         React checks the current URL
-         and renders the matching Route.
-      */}
-      <Routes>
-        {/* ======================================
-            ROUTE: Home Page-
-            IF URL is "/"
-            THEN render <Home />
-        */}
-        <Route
-          path="/"
-          element={<Home />}
-        />
+          <Routes>
 
-        {/* ======================================
-            ROUTE: About Page-
-            IF URL is "/about"
-            THEN render <About />
-        */}
+            {/* ======================================
+                ROUTE: Home Page-
+                IF URL is "/"
+                THEN render <Home />
+            */}
 
-        <Route
-          path="/about"
-          element={<About />}
-        />
+            <Route
+              path="/"
+              element={<Home />}
+            />
 
-      </Routes>
+            {/* ======================================
+                ROUTE: About Page-
+                IF URL is "/about"
+                THEN render <About />
+            */}
+
+            <Route
+              path="/about"
+              element={<About />}
+            />
+
+          </Routes>
+
+        </section>
+
+      </main>
+
+      {/* ==================================================
+          FOOTER
+      ================================================== */}
+
+      <h3>
+        React Router Practice App
+      </h3>
+
     </div>
 
   );
